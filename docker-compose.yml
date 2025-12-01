@@ -1,0 +1,22 @@
+version: '3'
+services:
+  postgres:
+  image: postgres:13
+  container_name: postgres_db
+  environment:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres
+    POSTGRES_DB: postgres
+  ports:
+    - "5432:5432"
+  volumes:
+    - postgres_data:/var/lib/postgresql/data
+  networks:
+    - airflow_network
+# Define custom network for Airflow services if not already existing
+networks:
+  airflow_network:
+    external: false
+# Define named volumes, and create new volume for Postgres data persistence
+volumes:
+  postgres_data:
